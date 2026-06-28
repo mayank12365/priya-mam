@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priya — The Interview Has No Idea What's Coming ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --midnight: #0B0B1E;
+      --rose:     #FF2D7A;
+      --gold:     #FFD060;
+      --lavender: #9B8AFB;
+      --blush:    #FFF0F5;
+      --deep:     #1A1035;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--midnight);
+      color: var(--blush);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ─── STARFIELD ─── */
+    #starfield {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--dur) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: var(--bright); transform: scale(1.2); }
+    }
+
+    /* ─── FLOATING HEARTS ─── */
+    .heart-float {
+      position: fixed;
+      font-size: var(--sz);
+      animation: riseUp var(--spd) ease-in infinite;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      left: var(--x);
+      bottom: -60px;
+    }
+    @keyframes riseUp {
+      0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(-10deg); }
+      15%  { opacity: 0.9; }
+      80%  { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-110vh) scale(1.2) rotate(15deg); }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .envelope-badge {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--blush);
+    }
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--lavender));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      color: var(--lavender);
+      margin: 1.4rem 0 2.5rem;
+      font-weight: 600;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.78rem;
+      color: var(--lavender);
+      opacity: 0.55;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      position: relative; z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--blush);
+      margin-bottom: 1.6rem;
+    }
+
+    /* ─── LETTER CARD ─── */
+    .letter-card {
+      background: linear-gradient(135deg, rgba(155,138,251,0.08), rgba(255,45,122,0.08));
+      border: 1px solid rgba(255,45,122,0.2);
+      border-radius: 20px;
+      padding: 2.5rem 2.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .letter-card::before {
+      content: '❤';
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      font-size: 2rem; filter: drop-shadow(0 0 12px var(--rose));
+    }
+    .letter-card p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: rgba(255,240,245,0.88);
+      margin-bottom: 1rem;
+    }
+    .letter-card p:last-child { margin-bottom: 0; }
+    .letter-card .sig {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--rose);
+      margin-top: 1.4rem;
+      display: block;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      position: relative; z-index: 2;
+      text-align: center; padding: 1rem 0;
+      font-size: 1.4rem;
+      letter-spacing: 1.2em;
+      opacity: 0.25;
+    }
+
+    /* ─── REASONS GRID ─── */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .reason-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,208,96,0.18);
+      border-radius: 16px;
+      padding: 1.6rem 1.4rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .reason-card:hover {
+      transform: translateY(-5px) rotate(-0.5deg);
+      border-color: rgba(255,208,96,0.5);
+    }
+    .reason-card .icon { font-size: 2rem; display: block; margin-bottom: 0.7rem; }
+    .reason-card .label {
+      font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .reason-card p {
+      font-size: 0.95rem; line-height: 1.6;
+      color: rgba(255,240,245,0.78);
+    }
+
+    /* ─── SURVIVAL GUIDE ─── */
+    .guide-list {
+      list-style: none;
+      margin-top: 1.8rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .guide-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: rgba(155,138,251,0.06);
+      border-left: 3px solid var(--lavender);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.2rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(255,240,245,0.82);
+      transition: background 0.2s;
+    }
+    .guide-list li:hover { background: rgba(155,138,251,0.12); }
+    .guide-list .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--lavender);
+      font-style: italic; flex-shrink: 0; line-height: 1;
+    }
+
+    /* ─── QUOTE STRIP ─── */
+    .quote-strip {
+      position: relative; z-index: 2;
+      background: linear-gradient(135deg, var(--rose), #c0185e);
+      padding: 3.5rem 2rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .quote-strip::before,
+    .quote-strip::after {
+      content: '✦';
+      position: absolute;
+      font-size: 8rem; opacity: 0.06;
+      color: white;
+    }
+    .quote-strip::before { top: -1rem; left: -1rem; }
+    .quote-strip::after  { bottom: -1rem; right: -1rem; }
+    .quote-strip blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+      font-style: italic;
+      font-weight: 700;
+      color: white;
+      max-width: 680px;
+      margin: 0 auto 1rem;
+      line-height: 1.35;
+    }
+    .quote-strip cite {
+      font-size: 0.82rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(255,255,255,0.65);
+    }
+
+    /* ─── MOVING BUTTON AREA ─── */
+    .button-section {
+      position: relative; z-index: 2;
+      min-height: 400px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.2rem;
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+    .button-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 700;
+    }
+    .button-section p {
+      color: rgba(255,240,245,0.6); font-size: 0.9rem; max-width: 340px;
+    }
+
+    #btn-zone {
+      position: relative;
+      width: 100%; max-width: 540px;
+      height: 280px;
+      border: 1px dashed rgba(255,45,122,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,45,122,0.03);
+    }
+
+    #magic-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, var(--rose), #c0185e);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(255,45,122,0.45), 0 4px 20px rgba(0,0,0,0.3);
+      white-space: nowrap;
+      transition: box-shadow 0.2s;
+      z-index: 10;
+    }
+    #magic-btn:hover {
+      box-shadow: 0 0 50px rgba(255,45,122,0.7), 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    #btn-label {
+      font-size: 0.8rem;
+      color: rgba(255,240,245,0.45);
+      margin-top: 0.5rem;
+    }
+
+    /* ─── CONFETTI ─── */
+    .confetti-piece {
+      position: fixed;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall var(--dur) ease-in forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.3); opacity: 0; }
+    }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(120px);
+      background: linear-gradient(135deg, var(--deep), #2a1550);
+      border: 1px solid var(--rose);
+      color: var(--blush);
+      border-radius: 50px;
+      padding: 0.9rem 2rem;
+      font-size: 0.92rem; font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 9998;
+      white-space: nowrap;
+      text-align: center;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 3rem 1.5rem 4rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      color: rgba(255,240,245,0.35);
+    }
+    footer span { color: var(--rose); }
+
+    /* ─── MERCH SUPERPOWERS ─── */
+    .merch-card { border-color: rgba(155,138,251,0.22); }
+    .merch-card:hover { border-color: rgba(155,138,251,0.55) !important; }
+
+    /* ─── SURVIVED GRID ─── */
+    .survived-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .survived-item {
+      background: rgba(255,208,96,0.05);
+      border: 1px solid rgba(255,208,96,0.2);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(255,240,245,0.82);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .survived-item:hover {
+      background: rgba(255,208,96,0.11);
+      transform: translateY(-3px) rotate(0.4deg);
+    }
+    .survived-note {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--gold);
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+    }
+
+    /* ─── MERCH TICKER ─── */
+    .ticker-wrap {
+      position: relative; z-index: 2;
+      overflow: hidden;
+      background: rgba(155,138,251,0.07);
+      border-top: 1px solid rgba(155,138,251,0.15);
+      border-bottom: 1px solid rgba(155,138,251,0.15);
+      padding: 0.9rem 0;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: tickerScroll 28s linear infinite;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: var(--lavender);
+      font-weight: 500;
+    }
+    @keyframes tickerScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── ANIMATIONS (fade-in on scroll) ─── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- STARFIELD -->
+<canvas id="starfield"></canvas>
+
+<!-- FLOATING HEARTS -->
+<div id="hearts-container"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="envelope-badge">🛒 Your Official Pre-Interview Pep Talk</p>
+  <h1 class="hero-title">
+    Dear <em>Priya,</em><br>
+    The Interview<br>Doesn't Stand<br>A Chance.
+  </h1>
+  <p class="hero-sub">Tomorrow, she planograms their expectations. 🌸</p>
+  <span class="scroll-hint">↓ scroll for proof ↓</span>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- REASONS SHE'LL CRUSH IT -->
+<section class="section reveal">
+  <p class="section-eyebrow">Evidence-Based. Peer-Reviewed. Completely Objective.</p>
+  <h2 class="section-heading">Why Priya Will Absolutely Demolish This Interview</h2>
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <span class="icon">🧠</span>
+      <span class="label">Brain Power</span>
+      <p>She knows things. Many things. Impressive things. The kind of things that make interviewers nervously check their notes.</p>
+    </div>
+    <div class="reason-card">
+      <span class="icon">✨</span>
+      <span class="label">The Aura</span>
+      <p>She walks into a room and the room reconsiders its life choices. Charisma is not learned — it's just Priya.</p>
+    </div>
+    <div class="reason-card">
+      <span class="icon">💬</span>
+      <span class="label">Communication</span>
+      <p>She could explain quantum physics to a golden retriever and the golden retriever would take notes.</p>
+    </div>
+    <div class="reason-card">
+      <span class="icon">🔥</span>
+      <span class="label">The Drive</span>
+      <p>She prepared. She practiced. She's ready. Honestly, the other candidates should just go home now.</p>
+    </div>
+    <div class="reason-card">
+      <span class="icon">😄</span>
+      <span class="label">The Smile</span>
+      <p>Scientifically proven to disarm anyone, win arguments she hasn't started yet, and end meetings on a high note.</p>
+    </div>
+    <div class="reason-card">
+      <span class="icon">💎</span>
+      <span class="label">Simply Unstoppable</span>
+      <p>No further elaboration needed. The résumé speaks for itself. Exhibit A: she showed up prepared. Exhibit B: everything else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER TAPE -->
+<div class="ticker-wrap">
+  <span class="ticker-track">
+    📐 PLANOGRAM QUEEN &nbsp;✦&nbsp; 🛒 SHELF SPACE SORCERER &nbsp;✦&nbsp; 📊 SALES DATA WIZARD &nbsp;✦&nbsp; 📦 STOCKROOM SURVIVALIST &nbsp;✦&nbsp; 🎨 VISUAL MERCH GENIUS &nbsp;✦&nbsp; 🔖 PRICE TAG NINJA &nbsp;✦&nbsp; 🏪 DISPLAY ARCHITECT &nbsp;✦&nbsp; 📐 PLANOGRAM QUEEN &nbsp;✦&nbsp; 🛒 SHELF SPACE SORCERER &nbsp;✦&nbsp; 📊 SALES DATA WIZARD &nbsp;✦&nbsp; 📦 STOCKROOM SURVIVALIST &nbsp;✦&nbsp; 🎨 VISUAL MERCH GENIUS &nbsp;✦&nbsp; 🔖 PRICE TAG NINJA &nbsp;✦&nbsp; 🏪 DISPLAY ARCHITECT &nbsp;✦&nbsp;
+  </span>
+</div>
+
+<!-- MERCHANDISER SUPERPOWERS -->
+<section class="section reveal">
+  <p class="section-eyebrow">Officially Certified. Filed Under: Legendary.</p>
+  <h2 class="section-heading">Secret Superpowers of a Merchandiser Named Priya</h2>
+  <div class="reasons-grid">
+    <div class="reason-card merch-card">
+      <span class="icon">📐</span>
+      <span class="label">Planogram Perfectionist</span>
+      <p>Can spot a misaligned shelf from 50 metres away. Will silently fix it. Has never once explained herself. She doesn't need to.</p>
+    </div>
+    <div class="reason-card merch-card">
+      <span class="icon">📊</span>
+      <span class="label">Data Whisperer</span>
+      <p>Looks at a sales report and knows immediately it's the bottom-shelf placement — not the product — causing the dip. Always right. Quietly smug about it.</p>
+    </div>
+    <div class="reason-card merch-card">
+      <span class="icon">🛒</span>
+      <span class="label">Space Maximiser</span>
+      <p>Fits 47 SKUs into a space designed for 12. The method is classified. The results speak for themselves.</p>
+    </div>
+    <div class="reason-card merch-card">
+      <span class="icon">🎨</span>
+      <span class="label">Display Wizard</span>
+      <p>Builds a display so compelling that customers who came in for bread leave with scented candles, a throw pillow, and zero regrets.</p>
+    </div>
+    <div class="reason-card merch-card">
+      <span class="icon">📦</span>
+      <span class="label">Stock Survivor</span>
+      <p>Has survived stockroom avalanches, mystery deliveries, and a vendor who said "it'll be there Monday" for four consecutive Mondays. Undefeated.</p>
+    </div>
+    <div class="reason-card merch-card">
+      <span class="icon">🔖</span>
+      <span class="label">Price Tag Pro</span>
+      <p>Can print, sort, and place 200 price tags in the time it takes most people to locate the printer. A gift. A talent. A calling.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- SURVIVED WORSE -->
+<section class="section reveal">
+  <p class="section-eyebrow">Proof That This Interview Is The Easy Part</p>
+  <h2 class="section-heading">Things Priya Has Already Survived 💪</h2>
+  <div class="survived-grid">
+    <div class="survived-item">🏪 A planogram that made no geometric sense on Earth or any known planet — and still made it look good</div>
+    <div class="survived-item">📦 A vendor who said "it's on the truck" for two and a half weeks running</div>
+    <div class="survived-item">🎄 Christmas rush with 30% of stock missing and 100% of managers suddenly very present</div>
+    <div class="survived-item">😤 Building a gorgeous display at 7am, then being told to redo it entirely by 9am because "direction changed"</div>
+    <div class="survived-item">🖨️ The printer running out of ink at 8:57am when the store opens at 9:00am. She handled it.</div>
+    <div class="survived-item">🛍️ Black Friday. Just... Black Friday. Full stop. No further elaboration needed or requested.</div>
+  </div>
+  <p class="survived-note">If she handled all that, a 45-minute interview is basically a spa day. 🧖‍♀️</p>
+</section>
+
+
+<div class="quote-strip reveal">
+  <blockquote>"She remembered who she was and the game changed."</blockquote>
+  <cite>— Lalah Delia (& also this webpage, enthusiastically)</cite>
+</div>
+
+<!-- SURVIVAL GUIDE -->
+<section class="section reveal">
+  <p class="section-eyebrow">The Official Pre-Interview Survival Manual</p>
+  <h2 class="section-heading">Tomorrow Morning, Step by Step</h2>
+  <ol class="guide-list">
+    <li>
+      <span class="num">01</span>
+      <span>Wake up, look in the mirror, and say <em>"They're lucky to have me applying."</em> Repeat until you believe it (you should believe it immediately).</span>
+    </li>
+    <li>
+      <span class="num">02</span>
+      <span>Have something to eat. Genius operates poorly on an empty stomach. Priya on an empty stomach is still incredible, but well-fed Priya is <em>unstoppable.</em></span>
+    </li>
+    <li>
+      <span class="num">03</span>
+      <span>If nerves show up — greet them. "Ah yes, nerves, you mean I care. Welcome. Please sit quietly." Then go in anyway.</span>
+    </li>
+    <li>
+      <span class="num">04</span>
+      <span>Take a slow breath before every answer. This makes you look thoughtful, not panicked. Same result, very different vibe.</span>
+    </li>
+    <li>
+      <span class="num">05</span>
+      <span>Remember: they are also a little nervous. They need someone great. You are someone great. This is basically a math problem and it solves itself.</span>
+    </li>
+    <li>
+      <span class="num">06</span>
+      <span>Walk out knowing you gave it everything. Whatever happens — and what will happen is you'll get it — you showed up fully as yourself. That is always enough.</span>
+    </li>
+  </ol>
+</section>
+
+<!-- MOVING BUTTON -->
+<section class="button-section reveal">
+  <h2 class="section-heading">Click this when you need<br>a power boost 💪</h2>
+  <p>It's a little shy. Be persistent — just like you will be tomorrow.</p>
+  <div id="btn-zone">
+    <button id="magic-btn">✨ YOU. GOT. THIS. PRIYA. ✨</button>
+  </div>
+  <p id="btn-label">The button may or may not be playing hard to get.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Made with <span>♥</span> and total confidence in you, Priya.<br>
+  Go get 'em tomorrow. 🌸
+</footer>
+
+<!-- TOAST -->
+<div id="toast">🎉 THAT'S OUR GIRL!! You've totally got this! ✨</div>
+
+<script>
+  // ─── STARFIELD ───
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function initStars() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    stars = Array.from({ length: 160 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      bright: Math.random(),
+      speed: Math.random() * 0.008 + 0.003,
+      offset: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function drawStars(t) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      const alpha = 0.15 + 0.5 * (0.5 + 0.5 * Math.sin(t * s.speed + s.offset));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(ts => drawStars(ts / 100));
+  }
+
+  window.addEventListener('resize', initStars);
+  initStars();
+  drawStars(0);
+
+  // ─── FLOATING HEARTS ───
+  const heartContainer = document.getElementById('hearts-container');
+  const heartEmojis = ['⭐','🌟','✨','💫','🌸','🔥','🚀'];
+  function spawnHeart() {
+    const el = document.createElement('div');
+    el.className = 'heart-float';
+    const sz = (Math.random() * 20 + 14) + 'px';
+    const spd = (Math.random() * 8 + 7) + 's';
+    const x   = (Math.random() * 95) + 'vw';
+    el.style.cssText = `--sz:${sz};--spd:${spd};--x:${x};animation-delay:${Math.random()*4}s`;
+    el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    heartContainer.appendChild(el);
+    setTimeout(() => el.remove(), 14000);
+  }
+  setInterval(spawnHeart, 1200);
+
+  // ─── SCROLL REVEAL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // ─── MOVING BUTTON ───
+  const btn    = document.getElementById('magic-btn');
+  const zone   = document.getElementById('btn-zone');
+  const label  = document.getElementById('btn-label');
+  let floatAnim;
+  let t = 0;
+  let isChased = false;
+  let bx = 50, by = 50; // percent in zone
+  let vx = 0, vy = 0;
+
+  // Ambient floating
+  function floatAround() {
+    if (isChased) return;
+    t += 0.012;
+    const cx = 50 + 30 * Math.sin(t);
+    const cy = 50 + 20 * Math.sin(t * 1.7);
+    btn.style.left = cx + '%';
+    btn.style.top  = cy + '%';
+    bx = cx; by = cy;
+    floatAnim = requestAnimationFrame(floatAround);
+  }
+  floatAround();
+
+  // Chase / flee
+  zone.addEventListener('mousemove', (e) => {
+    const rect = zone.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width)  * 100;
+    const my = ((e.clientY - rect.top)  / rect.height) * 100;
+    const dx = bx - mx, dy = by - my;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    if (dist < 20) {
+      isChased = true;
+      cancelAnimationFrame(floatAnim);
+      const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.6;
+      const flee  = 22 + Math.random() * 10;
+      let nx = bx + Math.cos(angle) * flee;
+      let ny = by + Math.sin(angle) * flee;
+      nx = Math.min(85, Math.max(15, nx));
+      ny = Math.min(80, Math.max(20, ny));
+      btn.style.transition = 'left 0.25s cubic-bezier(0.34,1.56,0.64,1), top 0.25s cubic-bezier(0.34,1.56,0.64,1)';
+      btn.style.left = nx + '%';
+      btn.style.top  = ny + '%';
+      bx = nx; by = ny;
+      label.textContent = '😂 Nice try… keep going!';
+      setTimeout(() => {
+        isChased = false;
+        btn.style.transition = '';
+        floatAround();
+        label.textContent = 'The button may or may not be playing hard to get.';
+      }, 900);
+    }
+  });
+
+  // ─── CONFETTI ON CLICK ───
+  const COLORS = ['#FF2D7A','#FFD060','#9B8AFB','#FF8ECF','#fff','#6CFFE0'];
+  function boom(originX, originY) {
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const angle = Math.random() * Math.PI * 2;
+      const power = 80 + Math.random() * 180;
+      const dx = Math.cos(angle) * power + 'px';
+      const dy = Math.sin(angle) * power + 'px';
+      const rot = (Math.random() * 720 - 360) + 'deg';
+      const dur = (0.7 + Math.random() * 0.8) + 's';
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const shapes = ['2px','50%'];
+      piece.style.cssText = `
+        left:${originX}px; top:${originY}px;
+        background:${color};
+        border-radius:${shapes[Math.floor(Math.random()*2)]};
+        --dx:${dx}; --dy:${dy}; --rot:${rot}; --dur:${dur};
+      `;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 1600);
+    }
+    // hearts burst
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement('div');
+      h.style.cssText = `
+        position:fixed; font-size:${16+Math.random()*14}px;
+        left:${originX}px; top:${originY}px;
+        pointer-events:none; z-index:9999;
+        animation: confettiFall ${0.8+Math.random()*0.9}s ease-in forwards;
+        --dx:${(Math.random()-0.5)*200}px;
+        --dy:${-100 - Math.random()*150}px;
+        --rot:${Math.random()*360}deg;
+        --dur:${0.8+Math.random()*0.9}s;
+      `;
+      h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 2000);
+    }
+  }
+
+  btn.addEventListener('click', (e) => {
+    boom(e.clientX, e.clientY);
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    btn.textContent = '🎉 WE BELIEVE IN YOU! 🎉';
+    label.textContent = '✅ You caught it! That means you\'ll catch this job too.';
+    setTimeout(() => {
+      toast.classList.remove('show');
+      btn.textContent = '✨ YOU. GOT. THIS. PRIYA. ✨';
+    }, 3500);
+  });
+</script>
+</body>
+</html>
